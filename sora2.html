@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora2 - AI Video Generator</title>
+    <link rel="stylesheet" href="sora2.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>🎬 Sora2</h1>
+                <p class="tagline">AI-Powered Video Generation</p>
+            </div>
+            <nav>
+                <a href="#" class="nav-link active">Generate</a>
+                <a href="#" class="nav-link">Gallery</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="generator-section">
+                <div class="input-panel">
+                    <h2>Create Your Video</h2>
+                    <p class="subtitle">Describe your vision and let AI bring it to life</p>
+
+                    <div class="form-group">
+                        <label for="prompt">Video Description</label>
+                        <textarea 
+                            id="prompt" 
+                            placeholder="Describe the video you want to generate... (e.g., 'A serene sunset over the ocean with waves gently crashing on the shore')"
+                            rows="4"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span> / 500 characters
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label for="duration">Duration</label>
+                            <select id="duration">
+                                <option value="3">3 seconds</option>
+                                <option value="5" selected>5 seconds</option>
+                                <option value="10">10 seconds</option>
+                                <option value="15">15 seconds</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="resolution">Resolution</label>
+                            <select id="resolution">
+                                <option value="720p">720p (HD)</option>
+                                <option value="1080p" selected>1080p (Full HD)</option>
+                                <option value="4k">4K (Ultra HD)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="style">Style</label>
+                            <select id="style">
+                                <option value="realistic" selected>Realistic</option>
+                                <option value="cinematic">Cinematic</option>
+                                <option value="animated">Animated</option>
+                                <option value="artistic">Artistic</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fps">Frame Rate</label>
+                            <select id="fps">
+                                <option value="24">24 FPS</option>
+                                <option value="30" selected>30 FPS</option>
+                                <option value="60">60 FPS</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="generate-btn">
+                        <span class="btn-text">Generate Video</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+
+                    <div class="example-prompts">
+                        <p class="example-title">Try these examples:</p>
+                        <div class="example-tags">
+                            <span class="example-tag">A cat playing piano</span>
+                            <span class="example-tag">Northern lights dancing</span>
+                            <span class="example-tag">City traffic time-lapse</span>
+                            <span class="example-tag">Underwater coral reef</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-panel">
+                    <div class="preview-container" id="previewContainer">
+                        <div class="preview-placeholder" id="placeholder">
+                            <div class="placeholder-icon">🎥</div>
+                            <p>Your generated video will appear here</p>
+                        </div>
+
+                        <div class="loading-state" id="loadingState" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <p class="loading-text" id="loadingText">Initializing...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-percent" id="progressPercent">0%</p>
+                        </div>
+
+                        <div class="video-result" id="videoResult" style="display: none;">
+                            <canvas id="videoCanvas" width="1920" height="1080"></canvas>
+                            <div class="video-controls">
+                                <button class="control-btn" id="playBtn">▶️ Play</button>
+                                <button class="control-btn" id="downloadBtn">⬇️ Download</button>
+                                <button class="control-btn" id="regenerateBtn">🔄 Regenerate</button>
+                            </div>
+                            <div class="video-info">
+                                <p><strong>Prompt:</strong> <span id="usedPrompt"></span></p>
+                                <p><strong>Settings:</strong> <span id="videoSettings"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features">
+                <h2>Why Choose Sora2?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Generate high-quality videos in seconds with our optimized AI engine</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Creative Control</h3>
+                        <p>Fine-tune every aspect from style to resolution for perfect results</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌟</div>
+                        <h3>Premium Quality</h3>
+                        <p>Up to 4K resolution with smooth 60 FPS for professional output</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure & Private</h3>
+                        <p>Your creations are yours alone - we never store or share your data</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Sora2 AI Video Generator. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="#">Terms</a> • 
+                <a href="#">Privacy</a> • 
+                <a href="#">Contact</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="sora2.js"></script>
+</body>
+</html>
